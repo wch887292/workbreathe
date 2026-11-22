@@ -63,6 +63,10 @@
 - 通义千问AI未真实接入（空壳），`.gitignore` 的 `*.sql` 导致干净环境无法部署，全项目0 commit。
 - 详见《WorkBreathe_项目全面体检报告_2026-11-22.md》。
 
+## 重大更新（续）
+- 2026-11-22：吴总拍板方向=25-40岁职场喘息 + AI导师真接。止血完成（下发fhcode执行+助手核验）：修SQL忽略/首个commit 0d1a4e8/JWT去硬编码+H2console关/3306仅本机/冥想计时bug/lazyCodeLoading。质检发现并补修JWT去默认值导致的local启动回归（application-local.yml加local专用密钥，生产仍强制env注入）。
+- 已完成止血=体检报告"第二步"。下一步立基：PRD裁决+真接通义千问+补API/DB+重做财务模型；再合规加固。
+
 ## 更新时间
-- 2026-11-22：完成全项目全面体检，生成体检报告；修复app.json的lazyCodeLoading配置
+- 2026-11-22：全项目体检 + 止血改造完成 + 首个git commit(0d1a4e8)
 - 2026-08-11：修复 WXML 编译错误（可选链 `?.`）

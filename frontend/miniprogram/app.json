@@ -8,7 +8,8 @@
     "pages/mood/index",
     "pages/profile/index",
     "pages/privacy/index",
-    "pages/agreement/index"
+    "pages/agreement/index",
+    "pages/ai/index"
   ],
   "window": {
     "backgroundTextStyle": "light",

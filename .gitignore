@@ -11,6 +11,9 @@ env/.env
 .env.*.local
 deploy/.env
 deploy/backups/
+*.db
+*.mv.db
+backend/spring-boot-server/data/
 .idea/
 .vscode/
 *.swp

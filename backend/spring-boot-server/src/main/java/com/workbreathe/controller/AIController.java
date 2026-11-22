@@ -6,6 +6,7 @@
  */
 package com.workbreathe.controller;
 
+import com.workbreathe.common.AiChatResponse;
 import com.workbreathe.common.Result;
 import com.workbreathe.service.AIService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -22,7 +23,7 @@ public class AIController extends BaseController {
     }
 
     @PostMapping("/chat")
-    public Result<String> chat(HttpServletRequest request, @RequestBody ChatRequest body) {
+    public Result<AiChatResponse> chat(HttpServletRequest request, @RequestBody ChatRequest body) {
         Long userId = getUserId(request);
         return Result.success(aiService.chat(userId, body.getMessage()));
     }

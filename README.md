@@ -21,7 +21,7 @@ AI职场待机模式是一款面向 25-40 岁都市白领的职场心理健康�
 | App 前端 | uni-app (Vue3) |
 | 后端 | Spring Boot 3.2.5（Java 17 + MyBatis-Plus） |
 | 数据库 | MySQL 8.0 + Redis 7.x |
-| AI 服务 | 阿里云通义千问（预留接入） |
+| AI 服务 | 硅基流动 SiliconFlow（OpenAI 兼容接口，未配置 Key 时降级为演示模式） |
 | 部署 | Docker / docker-compose / 阿里云 |
 
 ## 目录结构

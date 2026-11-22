@@ -1,0 +1,41 @@
+<!--
+  AI职场待机模式 (AI Standby Mode) - AI 导师对话页
+  公司：晋江市飞虹智科技企业管理有限公司 / 飞扬企源研发中心 / 负责人：吴赐虹
+-->
+<view class="chat-page">
+  <scroll-view
+    class="chat-scroll"
+    scroll-y="true"
+    scroll-into-view="msg-bottom"
+    scroll-with-animation="true"
+  >
+    <view
+      wx:for="{{messages}}"
+      wx:key="index"
+      id="msg-{{index}}"
+      class="msg-row {{item.role === 'user' ? 'msg-row-user' : 'msg-row-ai'}}"
+    >
+      <view class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-ai'}}">{{item.content}}</view>
+    </view>
+    <view id="msg-bottom"></view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <input
+      class="input-field"
+      type="text"
+      value="{{inputText}}"
+      bindinput="onInput"
+      bindconfirm="send"
+      placeholder="说点什么，让我陪你聊聊"
+      confirm-type="send"
+      disabled="{{loading}}"
+    />
+    <button
+      class="send-btn"
+      bindtap="send"
+      loading="{{loading}}"
+      disabled="{{loading || !inputText}}"
+    >发送</button>
+  </view>
+</view>

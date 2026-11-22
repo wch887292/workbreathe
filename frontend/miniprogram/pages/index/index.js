@@ -129,6 +129,6 @@ Page({
   },
 
   goAI: function () {
-    wx.showToast({ title: 'AI 导师功能开发中', icon: 'none' });
+    wx.navigateTo({ url: '/pages/ai/index' });
   }
 });

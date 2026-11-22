@@ -37,8 +37,11 @@ wechat:
   appid: ${WECHAT_APPID:your_appid}
   secret: ${WECHAT_APPSECRET:your_secret}
 
-ali-ai:
-  api-key: ${ALIYUN_AI_API_KEY:your_api_key}
+ai:
+  siliconflow:
+    api-key: ${SILICONFLOW_API_KEY:}
+    base-url: ${SILICONFLOW_BASE_URL:https://api.siliconflow.cn/v1}
+    model: ${SILICONFLOW_MODEL:Qwen/Qwen2.5-7B-Instruct}
 
 logging:
   level:
