@@ -1,0 +1,98 @@
+.work-card, .stats-card, .history-card {
+  padding: 32rpx;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.status-badge {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.status-badge.working {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.status-badge.idle {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.work-timer {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  margin: 24rpx 0;
+}
+
+.work-date {
+  text-align: center;
+  color: #6b7280;
+  font-size: 24rpx;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-around;
+  margin: 24rpx 0;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #818cf8;
+  margin-bottom: 8rpx;
+}
+
+.history-list {
+  margin-top: 16rpx;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-date {
+  font-size: 26rpx;
+  color: #e5e7eb;
+  margin-bottom: 4rpx;
+}
+
+.history-dur {
+  font-size: 26rpx;
+  color: #818cf8;
+  font-weight: 600;
+}
+
+.empty {
+  text-align: center;
+  padding: 40rpx 0;
+}

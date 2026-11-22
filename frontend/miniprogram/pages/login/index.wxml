@@ -1,0 +1,58 @@
+<!-- AI职场待机模式 - 登录页（纯小程序端·本地模式） -->
+<view class="login-bg">
+  <view class="login-header">
+    <view class="login-logo">🧠</view>
+    <view class="login-title">AI职场待机模式</view>
+    <view class="login-desc">输入手机号，开启职场喘息之旅</view>
+  </view>
+
+  <view class="login-body">
+    <button class="btn btn-wechat" bindtap="onWechatLogin" loading="{{wechatLoading}}" disabled="{{wechatLoading}}">
+      <text class="btn-icon">💬</text>
+      <text>微信授权昵称登录</text>
+    </button>
+
+    <view class="login-divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">或</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <view class="phone-input-wrap">
+      <view class="phone-prefix">
+        <text class="phone-country">+86</text>
+        <view class="phone-divider-v"></view>
+      </view>
+      <input
+        class="phone-input"
+        type="number"
+        maxlength="11"
+        placeholder="请输入手机号"
+        placeholder-class="phone-placeholder"
+        value="{{phoneInput}}"
+        bindinput="onPhoneInput"
+        bindconfirm="onPhoneLogin"
+      />
+    </view>
+
+    <button class="btn btn-phone" bindtap="onPhoneLogin" loading="{{phoneLoading}}" disabled="{{phoneLoading}}">
+      <text class="btn-icon">📱</text>
+      <text>手机号登录</text>
+    </button>
+
+    <view class="login-notice">
+      <text class="notice-text">本地模式说明：所有数据仅保存在本机，不联网、不发短信、不泄漏隐私。手机号仅作为你的身份标识。</text>
+    </view>
+
+    <view class="login-agreement">
+      <text class="agreement-text">继续即表示同意</text>
+      <text class="agreement-link" bindtap="openAgreement">《用户协议》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link" bindtap="openPrivacy">《隐私政策》</text>
+    </view>
+  </view>
+
+  <view class="login-footer">
+    <text class="footer-text">晋江市飞虹智科技企业管理有限公司</text>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+{
+  "name": "ai-standby-miniprogram-ci",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI职场待机模式小程序体验版上传脚本（miniprogram-ci）",
+  "scripts": {
+    "upload": "node upload.js"
+  },
+  "dependencies": {
+    "miniprogram-ci": "^1.9.14"
+  }
+}

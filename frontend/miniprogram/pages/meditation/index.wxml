@@ -1,0 +1,58 @@
+<!-- AI职场待机模式 - 冥想页 -->
+<view class="container">
+
+  <!-- 推荐 -->
+  <view class="card recommend-card">
+    <text class="section-title">今日推荐</text>
+    <view class="recommend-item" bindtap="playCourse" data-id="{{courses[0] && courses[0].id}}">
+      <view class="rec-icon">🧘</view>
+      <view class="rec-info">
+        <text class="rec-title">{{courses[0] && courses[0].title || '3分钟深呼吸'}}</text>
+        <text class="muted">{{courses[0] && courses[0].description || '快速平复会议前的紧张'}}</text>
+      </view>
+      <view class="rec-play">▶</view>
+    </view>
+  </view>
+
+  <!-- 分类 -->
+  <view class="card">
+    <text class="section-title">全部课程</text>
+    <view class="category-tabs">
+      <view class="tab {{currentCategory === item ? 'active' : ''}}" wx:for="{{categories}}" wx:key="index" bindtap="switchCategory" data-cat="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 课程列表 -->
+  <view class="course-grid">
+    <view class="course-item" wx:for="{{filteredCourses}}" wx:key="id" bindtap="playCourse" data-id="{{item.id}}">
+      <view class="course-icon">{{item.category === '放松' ? '🌬' : item.category === '边界' ? '🚪' : item.category === '通勤' ? '🚇' : item.category === '情绪' ? '💭' : '💤'}}</view>
+      <view class="course-info">
+        <text class="course-title">{{item.title}}</text>
+        <text class="muted">{{item.duration}}分钟 · {{item.category}}</text>
+      </view>
+      <view class="course-premium" wx:if="{{item.isPremium}}">
+        <text class="tag">会员</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 播放浮层 -->
+  <view class="player-overlay" wx:if="{{playing}}" bindtap="closePlayer">
+    <view class="player-content" catchtap="">
+      <view class="player-icon">🧘</view>
+      <view class="player-title">{{current && current.title}}</view>
+      <view class="player-desc">{{current && current.description}}</view>
+      <view class="player-progress">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{progress}}%"></view>
+        </view>
+        <view class="progress-text">{{progress}}%</view>
+      </view>
+      <view class="player-actions">
+        <view class="btn btn-outline" bindtap="closePlayer">结束</view>
+      </view>
+    </view>
+  </view>
+</view>

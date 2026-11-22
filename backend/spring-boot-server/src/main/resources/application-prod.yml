@@ -1,0 +1,35 @@
+# AI职场待机模式 (AI Standby Mode) - 生产环境配置（激活：SPRING_PROFILES_ACTIVE=prod）
+# 数据库连接信息由 application.yml 中的环境变量（MYSQL_* / REDIS_*）提供，
+# 本文件仅补充生产所需的性能与日志策略。
+
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      max-lifetime: 1800000
+  data:
+    redis:
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 4
+          min-idle: 1
+
+mybatis-plus:
+  configuration:
+    # 生产环境关闭完整 SQL 日志，避免泄露数据与性能损耗
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+server:
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 10
+    accept-count: 100
+
+logging:
+  level:
+    com.workbreathe: info
+    root: warn

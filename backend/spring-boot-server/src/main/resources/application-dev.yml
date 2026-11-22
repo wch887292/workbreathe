@@ -1,0 +1,15 @@
+# AI职场待机模式 (AI Standby Mode) - 开发环境配置
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/workbreathe?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+
+logging:
+  level:
+    com.workbreathe: debug

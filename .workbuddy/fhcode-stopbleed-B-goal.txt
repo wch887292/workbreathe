@@ -1,0 +1,12 @@
+任务：为 WorkBreathe 项目建立首个 git commit，锁住版本基线。工作目录 H:/WorkBreathe 就是工作区。只做本地提交，绝对不要 push，不要连接任何远程仓库。
+
+背景：这个项目从创建到现在 0 个 commit，所有文件都是未跟踪状态，无法回滚、无法协作。止血改造已完成，现在需要建立第一个版本基线。
+
+执行步骤（cmd 语法）：
+1. 在 H:/WorkBreathe 目录执行 `git add -A`，把全部源码、文档、配置纳入暂存。
+2. 提交前用 `git status --short` 确认以下两个建表 SQL 在暂存列表中：backend/spring-boot-server/src/main/resources/sql/init.sql 和 backend/spring-boot-server/src/main/resources/schema-h2.sql。如果不在，说明 .gitignore 仍有问题，停止并提交失败原因。
+3. 确认以下敏感文件没有被纳入暂存：任何 .env 文件、miniprogram/ci/private.key、任何 .jar、target/ 目录内容。如果发现被纳入，用 git restore --staged 取消暂存后再继续。
+4. 执行提交，提交信息用：`chore: 建立首个版本基线 - 止血改造后快照`。git 身份已配置为 飞扬企源研发中心 / workbreathe@fyqy.com，无需重复设置。
+5. 提交后用 `git log --oneline -1` 和 `git status --short` 验证：应有且仅有一条新 commit，且工作区无未跟踪文件（.workbuddy 目录下的临时 goal 文件如果仍未跟踪属正常，可忽略）。
+
+完成后报告：commit 哈希、纳入文件数、两个 SQL 是否已入库、敏感文件是否均未纳入。再次强调：只本地提交，不要 push。

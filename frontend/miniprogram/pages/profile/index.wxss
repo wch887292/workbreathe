@@ -1,0 +1,77 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  border: 2px solid rgba(99, 102, 241, 0.4);
+}
+
+.user-info {
+  flex: 1;
+}
+
+.nick {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+.menu-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 24rpx;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.menu-icon {
+  font-size: 32rpx;
+}
+
+.arrow {
+  color: #4b5563;
+  font-size: 40rpx;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 60rpx;
+}
+
+.footer-text {
+  display: block;
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-bottom: 8rpx;
+}
+
+.footer-sub {
+  display: block;
+  font-size: 20rpx;
+  color: #4b5563;
+}

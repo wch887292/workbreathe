@@ -1,0 +1,101 @@
+<!-- AI职场待机模式 - 首页 -->
+<view class="container">
+
+<!-- 欢迎区 -->
+<view class="card header-card">
+  <view class="greeting">
+    <view class="greeting-text">
+      <text class="muted">下午好，</text>
+      <text class="gradient-text title">{{nickname || '职场人'}}</text>
+    </view>
+    <view class="status-badge {{isWorking ? 'working' : 'idle'}}">
+      {{isWorking ? '⏱ 工作中' : '🌙 待机中'}}
+    </view>
+  </view>
+  <view class="greeting-sub">今天也要好好呼吸，别忘了休息</view>
+</view>
+
+<!-- 工时统计 -->
+<view class="card work-card">
+  <view class="card-header">
+    <text class="title">今日工时</text>
+    <text class="muted">{{todayStr}}</text>
+  </view>
+
+  <view class="work-stat">
+    <text class="stat-value">{{workMinutesToday}}</text>
+    <text class="muted">分钟</text>
+  </view>
+
+  <view class="work-progress" wx:if="{{workMinutesToday > 0}}">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressWidth}}"></view>
+    </view>
+    <view class="progress-label">
+      <text class="muted">8小时标准</text>
+      <text class="muted" wx:if="{{workMinutesToday > 480}}">⚠️ 已超标</text>
+    </view>
+  </view>
+
+  <view class="btn {{isWorking ? 'btn-danger' : 'primary'}}" bindtap="toggleWork">
+    {{isWorking ? '结束工作' : '开始待机'}}
+  </view>
+</view>
+
+<!-- 今日情绪 -->
+<view class="card mood-card">
+  <view class="card-header">
+    <text class="title">今日心情</text>
+    <text class="tag" wx:if="{{moodToday}}">已打卡</text>
+    <text class="muted" wx:else>未打卡</text>
+  </view>
+
+  <block wx:if="{{moodToday}}">
+    <view class="mood-row">
+      <view class="mood-item">
+        <text class="mood-label">心情</text>
+        <text class="mood-value">{{moodToday.moodScore}}</text>
+      </view>
+      <view class="mood-item">
+        <text class="mood-label">压力</text>
+        <text class="mood-value">{{moodToday.stressLevel}}</text>
+      </view>
+      <view class="mood-item">
+        <text class="mood-label">精力</text>
+        <text class="mood-value">{{moodToday.energyLevel}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="btn-outline" bindtap="goMood">
+    {{moodToday ? '查看趋势' : '立即打卡'}}
+  </view>
+</view>
+
+<!-- 快速入口 -->
+<view class="quick-section">
+  <view class="section-title">快速入口</view>
+  <view class="quick-links">
+    <view class="quick-item" bindtap="goMeditation">
+      <view class="quick-icon">🧘</view>
+      <text class="quick-text">冥想放松</text>
+    </view>
+    <view class="quick-item" bindtap="goWork">
+      <view class="quick-icon">⏱</view>
+      <text class="quick-text">工时记录</text>
+    </view>
+    <view class="quick-item" bindtap="goAI">
+      <view class="quick-icon">🤖</view>
+      <text class="quick-text">AI 导师</text>
+    </view>
+    <view class="quick-item" bindtap="goMood">
+      <view class="quick-icon">🌿</view>
+      <text class="quick-text">情绪打卡</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部安全区 -->
+<view class="safe-bottom"></view>
+
+</view>

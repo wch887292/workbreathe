@@ -1,0 +1,20 @@
+<!-- AI职场待机模式 - 引导页 -->
+<view class="page-bg" style="padding-top: {{statusBarHeight}}px;">
+  <swiper class="guide-swiper" indicator-dots="{{false}}" autoplay="{{false}}" circular="{{false}}" bindchange="onSlideChange">
+    <swiper-item wx:for="{{slides}}" wx:key="index">
+      <view class="guide-slide">
+        <view class="guide-icon">{{item.icon}}</view>
+        <view class="guide-title">{{item.title}}</view>
+        <view class="guide-desc">{{item.desc}}</view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view class="guide-dots">
+    <view class="guide-dot {{index === currentSlide ? 'active' : ''}}" wx:for="{{slides}}" wx:key="index" wx:for-index="index"></view>
+  </view>
+
+  <view class="guide-btn">
+    <view class="btn" bindtap="startApp">开始待机</view>
+  </view>
+</view>

@@ -1,0 +1,87 @@
+# AI职场待机模式 (AI Standby Mode) 部署编排
+# 公司：晋江市飞虹智科技企业管理有限公司
+# 中心：飞扬企源研发中心
+# 负责人：吴赐虹
+#
+# 用法：
+#   cp deploy/.env.example deploy/.env   # 先填写真实配置
+#   docker compose --env-file deploy/.env up -d --build
+#
+# 说明：
+#   - 自建 MySQL / Redis 适合 MVP 与内测；生产可替换为阿里云 RDS / Redis 实例，
+#     此时删除下方 mysql/redis 服务，并在 deploy/.env 中把 MYSQL_HOST/REDIS_HOST 指向云实例。
+#   - 小程序通过 HTTPS 域名（如 https://api.ai-standby.cn）访问 backend:8080，
+#     HTTPS 终止可交给 Nginx（见 deploy/nginx）或阿里云 CLB/SLB。
+
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: wb-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./backend/spring-boot-server/src/main/resources/sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "127.0.0.1:3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: wb-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend/spring-boot-server
+      dockerfile: Dockerfile
+    container_name: wb-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE}
+      SERVER_PORT: ${SERVER_PORT}
+      MYSQL_HOST: ${MYSQL_HOST}
+      MYSQL_PORT: ${MYSQL_PORT}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USERNAME: ${MYSQL_USERNAME}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      JWT_SECRET: ${JWT_SECRET}
+      WECHAT_APPID: ${WECHAT_APPID}
+      WECHAT_APPSECRET: ${WECHAT_APPSECRET}
+      ALIYUN_AI_API_KEY: ${ALIYUN_AI_API_KEY}
+    ports:
+      - "${SERVER_PORT}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql-data:
+  redis-data:

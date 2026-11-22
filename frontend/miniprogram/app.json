@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/guide/index",
+    "pages/login/index",
+    "pages/index/index",
+    "pages/work/index",
+    "pages/meditation/index",
+    "pages/mood/index",
+    "pages/profile/index",
+    "pages/privacy/index",
+    "pages/agreement/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1e1b4b",
+    "navigationBarTitleText": "AI职场待机模式",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0a0e1a",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#6b7280",
+    "selectedColor": "#818cf8",
+    "backgroundColor": "#0f172a",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "待机" },
+      { "pagePath": "pages/work/index", "text": "工时" },
+      { "pagePath": "pages/meditation/index", "text": "冥想" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

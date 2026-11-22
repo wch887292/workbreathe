@@ -1,0 +1,71 @@
+<!-- AI职场待机模式 - 情绪打卡页 -->
+<view class="container">
+
+  <!-- 情绪打分 -->
+  <view class="card mood-card">
+    <text class="section-title">此刻心情如何？</text>
+    <view class="mood-slider-wrap">
+      <view class="mood-emoji">
+        <text wx:if="{{moodScore <= 2}}">😔</text>
+        <text wx:if="{{moodScore === 3}}">😐</text>
+        <text wx:if="{{moodScore >= 4}}">😊</text>
+      </view>
+      <slider min="1" max="10" step="1" activeColor="#6366f1" block-size="20" bindchange="onMoodChange" />
+      <view class="mood-labels">
+        <text class="muted">低落</text>
+        <text class="muted">平静</text>
+        <text class="muted">愉悦</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 压力与精力 -->
+  <view class="card stats-card">
+    <text class="section-title">压力 & 精力</text>
+    <view class="dual-slider">
+      <view class="slider-item">
+        <text class="slider-label">压力水平</text>
+        <slider min="1" max="10" step="1" activeColor="#ef4444" block-size="20" value="{{stressLevel}}" bindchange="onStressChange" />
+        <text class="muted">{{stressLevel}} / 10</text>
+      </view>
+      <view class="slider-item">
+        <text class="slider-label">精力水平</text>
+        <slider min="1" max="10" step="1" activeColor="#22c55e" block-size="20" value="{{energyLevel}}" bindchange="onEnergyChange" />
+        <text class="muted">{{energyLevel}} / 10</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标签选择 -->
+  <view class="card tag-card">
+    <text class="section-title">触发因素</text>
+    <view class="tag-list">
+      <view class="tag {{selectedTags.indexOf(t) >= 0 ? 'tag-active' : ''}}" wx:for="{{allTags}}" wx:key="index" bindtap="toggleTag" data-tag="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="card note-card">
+    <text class="section-title">备注（可选）</text>
+    <textarea class="note-input" placeholder="记录此刻的感受..." bindinput="onNoteInput" value="{{note}}" maxlength="200" />
+  </view>
+
+  <!-- 提交 -->
+  <view class="btn primary" bindtap="submit" style="width:100%;margin-top:24rpx;">
+    完成打卡
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="card history-card" wx:if="{{records.length > 0}}">
+    <text class="section-title">历史记录</text>
+    <view class="history-item" wx:for="{{records}}" wx:key="index">
+      <view class="history-date">{{item.dateText}}</view>
+      <view class="history-stats">
+        <text class="muted">心情{{item.moodText}}</text>
+        <text class="muted" wx:if="{{item.tags.length > 0}}">· {{item.tags.join(',')}}</text>
+      </view>
+    </view>
+  </view>
+</view>

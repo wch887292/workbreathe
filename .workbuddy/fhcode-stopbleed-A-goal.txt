@@ -1,0 +1,27 @@
+任务：WorkBreathe 项目止血改造，只改代码，不要执行 git commit，不要推送。工作目录 H:/WorkBreathe 就是你的工作区，直接用文件工具按下面的精确行号改文件。所有路径用正斜杠盘符。
+
+背景：这是面向 25-40 岁都市白领的职场喘息微信小程序，负责人吴赐虹。以下是止血阶段的 5 个精确修改点，务必逐项照做，不要改动无关内容，保留文件头部的公司、中心、负责人三行署名。
+
+【修改 1】让建表 SQL 纳入版本控制
+文件 H:/WorkBreathe/.gitignore
+第 14 行是单独一行 `*.sql`，它导致所有 SQL 被忽略。删除这一整行，其余行保持不动。删除后用命令 `git -C H:/WorkBreathe check-ignore -v backend/spring-boot-server/src/main/resources/sql/init.sql` 验证，若无输出说明不再被忽略。注意只删 `*.sql` 这一行，不要动第 13 行 deploy/backups 和其它规则。
+
+【修改 2】移除硬编码 JWT 密钥和数据库弱口令
+文件 H:/WorkBreathe/backend/spring-boot-server/src/main/resources/application.yml
+- 第 33 行 `secret: ${JWT_SECRET:ai-standby-jwt-secret-2026-prod-9f3a7c2e1b8d4a6f}` 改为 `secret: ${JWT_SECRET}`，去掉硬编码生产样式默认密钥。
+- 第 11 行 `password: ${MYSQL_PASSWORD:password}` 改为 `password: ${MYSQL_PASSWORD}`，去掉弱口令默认值。
+其余行不动。
+
+【修改 3】关闭 H2 控制台
+文件 H:/WorkBreathe/backend/spring-boot-server/src/main/resources/application-local.yml
+在 h2.console 配置块中把 `enabled: true` 改为 `enabled: false`，其余行不动。
+
+【修改 4】MySQL 端口只绑定本机
+文件 H:/WorkBreathe/docker-compose.yml
+把 mysql 服务 ports 下的 `- "3306:3306"` 改为 `- "127.0.0.1:3306:3306"`，避免公网暴露数据库，其余行不动。
+
+【修改 5】修冥想计时单位错误
+文件 H:/WorkBreathe/frontend/miniprogram/pages/meditation/index.js
+第 71 行 `const total = Math.max(course.duration, 1);` 改为 `const total = Math.max(course.duration * 60, 60);`。课程 duration 字段单位是分钟，计时器每秒加 1，因此总秒数要乘 60。注意第 89 行 finish 里传入的 course.duration 单位是分钟，保持不变，不要改它。
+
+完成后逐项报告每个文件改了哪一行、改成什么，并用 `git -C H:/WorkBreathe diff` 展示全部改动。不要提交 git，不要推送。如果任何一步需安装依赖或联网才能完成，跳过并说明原因，不要卡住。

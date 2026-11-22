@@ -1,0 +1,17 @@
+{
+  "desc": "AI职场待机模式 小程序搜索索引配置",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "pages/privacy/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/agreement/index"
+    },
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

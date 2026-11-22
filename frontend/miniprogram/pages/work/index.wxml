@@ -1,0 +1,62 @@
+<!-- AI职场待机模式 - 工时页 -->
+<view class="container">
+
+  <!-- 当前工时 -->
+  <view class="card work-card">
+    <view class="card-header">
+      <text class="title">当前工时</text>
+      <text class="status-badge {{isWorking ? 'working' : 'idle'}}">
+        {{isWorking ? '⏱ 进行中' : '⏸ 未开始'}}
+      </text>
+    </view>
+    <view class="work-timer">
+      <text class="stat-value">{{todayMinutes}}</text>
+      <text class="muted">分钟</text>
+    </view>
+    <view class="work-date">{{todayStr}} 今日</view>
+    <view class="btn {{isWorking ? 'btn-danger' : 'primary'}}" bindtap="toggleWork" style="margin-top:32rpx;">
+      {{isWorking ? '结束工时' : '开始工作'}}
+    </view>
+  </view>
+
+  <!-- 今日统计 -->
+  <view class="card stats-card">
+    <view class="card-header">
+      <text class="title">今日统计</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-num">{{workHours}}</text>
+        <text class="muted">工作小时</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{overtime}}</text>
+        <text class="muted">加班小时</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{workDays}}</text>
+        <text class="muted">工作天数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="card history-card">
+    <view class="card-header">
+      <text class="title">历史记录</text>
+      <text class="muted">最近7天</text>
+    </view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{records}}" wx:key="index">
+        <view class="history-left">
+          <text class="history-date">{{item.dateText}}</text>
+          <text class="muted" wx:if="{{item.overtime}}">隐形加班</text>
+        </view>
+        <text class="history-dur">{{item.durText}}</text>
+      </view>
+      <view class="empty" wx:if="{{records.length === 0}}">
+        <text class="muted">暂无记录</text>
+      </view>
+    </view>
+  </view>
+</view>

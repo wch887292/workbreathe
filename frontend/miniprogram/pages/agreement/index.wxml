@@ -1,0 +1,13 @@
+<view class="doc-page">
+  <view class="doc-header">
+    <view class="doc-title">{{title}}</view>
+    <view class="doc-meta">更新日期：{{updated}} · 版本 {{version}}</view>
+  </view>
+  <scroll-view scroll-y="true" class="doc-body">
+    <block wx:for="{{sections}}" wx:key="h" wx:for-item="sec">
+      <view class="sec-title">{{sec.h}}</view>
+      <view wx:for="{{sec.p}}" wx:for-item="para" wx:key="index" class="sec-para">{{para}}</view>
+    </block>
+    <view class="doc-footer">晋江市飞虹智科技企业管理有限公司 · 飞扬企源研发中心</view>
+  </scroll-view>
+</view>
