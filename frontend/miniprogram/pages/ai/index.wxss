@@ -9,6 +9,17 @@
   background: #0a0e1a;
 }
 
+/* 顶部演示模式提示条：小字、浅色、居中，底部细边框，不抢主视觉 */
+.demo-tip {
+  flex-shrink: 0;
+  padding: 12rpx 24rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: rgba(148, 163, 184, 0.75);
+  background: rgba(99, 102, 241, 0.06);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+}
+
 .chat-scroll {
   flex: 1;
   padding: 24rpx;
@@ -26,6 +37,21 @@
 
 .msg-row-ai {
   justify-content: flex-start;
+}
+
+/* AI 头像：纯 CSS 绘制，圆形渐变背景 + 白色文字 */
+.ai-avatar {
+  flex-shrink: 0;
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: 16rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+  color: #fff;
+  font-size: 22rpx;
+  line-height: 64rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.35);
 }
 
 .bubble {

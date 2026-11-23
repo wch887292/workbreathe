@@ -50,7 +50,9 @@ Page({
     this.setData({ inputText: '', loading: true });
 
     var self = this;
-    api.aiChat(text)
+    // 把当前对话历史（含刚 push 的用户消息）传给内置大模型引擎，
+    // 引擎据此识别连续情绪状态并避免重复回复
+    api.aiChat(text, this.data.messages)
       .then(function (res) {
         var reply = (res && res.reply)
           ? res.reply

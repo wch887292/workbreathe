@@ -3,6 +3,7 @@
   公司：晋江市飞虹智科技企业管理有限公司 / 飞扬企源研发中心 / 负责人：吴赐虹
 -->
 <view class="chat-page">
+  <view class="demo-tip">当前为内置演示模式 · 回复由本地引擎生成，非真人咨询</view>
   <scroll-view
     class="chat-scroll"
     scroll-y="true"
@@ -15,6 +16,7 @@
       id="msg-{{index}}"
       class="msg-row {{item.role === 'user' ? 'msg-row-user' : 'msg-row-ai'}}"
     >
+      <view wx:if="{{item.role !== 'user'}}" class="ai-avatar">搭子</view>
       <view class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-ai'}}">{{item.content}}</view>
     </view>
     <view id="msg-bottom"></view>

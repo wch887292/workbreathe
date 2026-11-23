@@ -2,6 +2,8 @@
 // 提供与真实后端同签名的 12 个接口，数据读写落地到小程序本地存储。
 // 仅在 useMock=true 时由 api/index.js 调用，后端上线后整层自动失效。
 const store = require('./store.js');
+// 内置本地大模型对话引擎（纯本地、零依赖、零网络）
+var localLLM = require('../utils/local-llm.js');
 
 const DEMO_USER = { id: 'local', nickname: '职场人', avatar: '', phone: '' };
 
@@ -124,25 +126,9 @@ function getMoodRecords() {
   return delay(store.read('mood_records', []));
 }
 
-// AI 导师（演示回复）
-function aiChat(message) {
-  return delay({ reply: buildReply(message || '') }, 400);
-}
-
-function buildReply(msg) {
-  if (msg.indexOf('焦虑') >= 0) {
-    return '感受到你的焦虑。试着做三次深呼吸：吸气 4 秒、屏息 2 秒、呼气 6 秒，把注意力放在呼气上。你愿意说说最让你焦虑的是什么吗？';
-  }
-  if (msg.indexOf('加班') >= 0 || msg.indexOf('隐形加班') >= 0) {
-    return '长期加班会透支身心。今晚试着设定一个“断电时间”，到点就放下工作，给大脑留白。';
-  }
-  if (msg.indexOf('委屈') >= 0 || msg.indexOf('被批评') >= 0 || msg.indexOf('批评') >= 0) {
-    return '被否定很难受，但这不代表你的价值。先对自己说一句“我已经尽力了”，允许情绪流动，不必立刻好起来。';
-  }
-  if (msg.indexOf('失眠') >= 0 || msg.indexOf('睡') >= 0) {
-    return '睡前半小时把手机放到伸手够不到的地方，做几次身体扫描放松，让神经系统知道“可以休息了”。';
-  }
-  return '我在听。把此刻最重的那一点感受说给我听，我们一起把它拆小一点，慢慢来。';
+// AI 导师（内置本地大模型对话引擎，纯本地离线回复）
+function aiChat(message, history) {
+  return delay({ reply: localLLM.getReply(message || '', history || []) }, 500);
 }
 
 module.exports = {
