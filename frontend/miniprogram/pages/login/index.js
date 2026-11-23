@@ -5,6 +5,8 @@
 //   - 手机号登录：直接输入手机号校验后本地登录，不依赖微信权限与后端
 //   - 登录成功后写入本地 token，全程无网络请求
 
+var consent = require('../../utils/consent.js');
+
 var PHONE_REG = /^1[3-9]\d{9}$/;
 
 function isValidPhone(phone) {
@@ -16,7 +18,10 @@ Page({
   data: {
     wechatLoading: false,
     phoneLoading: false,
-    phoneInput: ''
+    phoneInput: '',
+    showConsent: false,
+    consentChecked: false,
+    consentCheckedItems: []
   },
 
   onPhoneInput: function (e) {
@@ -47,7 +52,7 @@ Page({
       self.setData({ phoneLoading: false });
       wx.showToast({ title: '登录成功', icon: 'success' });
       setTimeout(function () {
-        wx.switchTab({ url: '/pages/index/index' });
+        self.openConsent();
       }, 600);
     } catch (e) {
       self.setData({ phoneLoading: false });
@@ -74,7 +79,7 @@ Page({
         self.setData({ wechatLoading: false });
         wx.showToast({ title: '登录成功', icon: 'success' });
         setTimeout(function () {
-          wx.switchTab({ url: '/pages/index/index' });
+          self.openConsent();
         }, 600);
       } catch (e) {
         self.setData({ wechatLoading: false });
@@ -98,6 +103,35 @@ Page({
       // 旧基础库无 getUserProfile
       doLogin('职场人', '');
     }
+  },
+
+  // 登录成功后弹出敏感信息单独同意弹窗
+  openConsent: function () {
+    this.setData({ showConsent: true, consentChecked: false, consentCheckedItems: [] });
+  },
+
+  // 勾选项变化时记录已勾选项
+  onConsentToggle: function (e) {
+    var items = e.detail.value || [];
+    this.setData({ consentCheckedItems: items, consentChecked: items.length > 0 });
+  },
+
+  // 确认同意并继续
+  confirmConsent: function () {
+    if (!this.data.consentChecked) {
+      wx.showToast({ title: '请至少勾选一项或选择暂不使用', icon: 'none' });
+      return;
+    }
+    consent.saveConsent(this.data.consentCheckedItems || []);
+    this.setData({ showConsent: false });
+    this.goHome();
+  },
+
+  // 暂不同意，仅记录已看过，随后直接进入首页
+  skipConsent: function () {
+    consent.saveConsent([]);
+    this.setData({ showConsent: false });
+    this.goHome();
   },
 
   goHome: function () {

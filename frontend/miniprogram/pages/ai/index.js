@@ -1,6 +1,7 @@
 // AI职场待机模式 (AI Standby Mode) - AI 导师对话页
 // 公司：晋江市飞虹智科技企业管理有限公司 / 飞扬企源研发中心 / 负责人：吴赐虹
 const api = require('../../api/index.js');
+var consent = require('../../utils/consent.js');
 
 Page({
   data: {
@@ -11,6 +12,25 @@ Page({
 
   onLoad() {
     this.pushMessage('assistant', '你好，我是你的 AI 导师。工作再忙，也可以在这里停一下，跟我说说今天的感受。');
+  },
+
+  onShow() {
+    var token = wx.getStorageSync('token');
+    if (!token) {
+      wx.reLaunch({ url: '/pages/login/index' });
+      return;
+    }
+    // 敏感信息单独同意检查：未同意处理 AI 对话内容则引导授权
+    if (!consent.isItemAgreed('ai')) {
+      wx.showModal({
+        title: '需要授权',
+        content: '体验完整功能请先授权：请在「我的-隐私授权管理」同意处理 AI 对话内容。',
+        confirmText: '知道了',
+        cancelText: '取消',
+        confirmColor: '#6366f1',
+        showCancel: false
+      });
+    }
   },
 
   pushMessage(role, content) {

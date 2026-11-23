@@ -1,8 +1,8 @@
-<!-- AI职场待机模式 - 登录页（纯小程序端·本地模式） -->
+<!-- 职场待机AI搭子 - 登录页（纯小程序端·本地模式） -->
 <view class="login-bg">
   <view class="login-header">
     <view class="login-logo">🧠</view>
-    <view class="login-title">AI职场待机模式</view>
+    <view class="login-title">职场待机AI搭子</view>
     <view class="login-desc">输入手机号，开启职场喘息之旅</view>
   </view>
 
@@ -54,5 +54,37 @@
 
   <view class="login-footer">
     <text class="footer-text">晋江市飞虹智科技企业管理有限公司</text>
+  </view>
+
+  <!-- 敏感信息单独同意弹窗 -->
+  <view class="consent-mask" wx:if="{{showConsent}}" bindtap="skipConsent">
+    <view class="consent-card" catchtap="">
+      <view class="consent-title">敏感信息单独同意</view>
+      <view class="consent-desc">
+        为提供服务，我们需要处理以下敏感个人信息。请逐项勾选您同意的类型，我们不会默认勾选，您可随时在「我的」中撤回。
+      </view>
+      <checkbox-group bindchange="onConsentToggle">
+        <label class="consent-item">
+          <checkbox value="work" color="#6366f1" />
+          <text>工时记录</text>
+        </label>
+        <label class="consent-item">
+          <checkbox value="mood" color="#6366f1" />
+          <text>情绪记录</text>
+        </label>
+        <label class="consent-item">
+          <checkbox value="assessment" color="#6366f1" />
+          <text>心理自评</text>
+        </label>
+        <label class="consent-item">
+          <checkbox value="ai" color="#6366f1" />
+          <text>AI 对话内容</text>
+        </label>
+      </checkbox-group>
+      <view class="consent-actions">
+        <view class="btn btn-consent-skip" bindtap="skipConsent">暂不同意</view>
+        <view class="btn btn-consent-confirm" bindtap="confirmConsent">同意并继续</view>
+      </view>
+    </view>
   </view>
 </view>

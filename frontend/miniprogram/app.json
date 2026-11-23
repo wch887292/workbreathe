@@ -9,12 +9,14 @@
     "pages/profile/index",
     "pages/privacy/index",
     "pages/agreement/index",
-    "pages/ai/index"
+    "pages/ai/index",
+    "pages/assessment/index",
+    "pages/crisis/index"
   ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#1e1b4b",
-    "navigationBarTitleText": "AI职场待机模式",
+    "navigationBarTitleText": "职场待机AI搭子",
     "navigationBarTextStyle": "white",
     "backgroundColor": "#0a0e1a",
     "backgroundTextStyle": "light"

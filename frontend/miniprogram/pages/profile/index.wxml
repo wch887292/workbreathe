@@ -1,4 +1,4 @@
-<!-- AI职场待机模式 - 我的 -->
+<!-- 职场待机AI搭子 - 我的 -->
 <view class="container">
   <!-- 用户信息 -->
   <view class="card profile-card">
@@ -32,10 +32,24 @@
       </view>
       <text class="arrow">›</text>
     </view>
+    <view class="menu-item" bindtap="goAssessment">
+      <view class="menu-left">
+        <text class="menu-icon">📝</text>
+        <text>心理自评</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="manageConsent">
+      <view class="menu-left">
+        <text class="menu-icon">🔐</text>
+        <text>隐私授权管理</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
     <view class="menu-item" bindtap="about">
       <view class="menu-left">
         <text class="menu-icon">ℹ️</text>
-        <text>关于AI职场待机模式</text>
+        <text>关于职场待机AI搭子</text>
       </view>
       <text class="arrow">›</text>
     </view>
@@ -50,7 +64,7 @@
 
   <!-- 署名 -->
   <view class="footer">
-    <text class="footer-text">AI职场待机模式 (AI Standby Mode)</text>
+    <text class="footer-text">职场待机AI搭子</text>
     <text class="footer-sub">晋江市飞虹智科技企业管理有限公司</text>
     <text class="footer-sub">飞扬企源研发中心 · 负责人 吴赐虹</text>
   </view>

@@ -1,4 +1,4 @@
-<!-- AI职场待机模式 - 首页 -->
+<!-- 职场待机AI搭子 - 首页 -->
 <view class="container">
 
 <!-- 欢迎区 -->
@@ -91,6 +91,10 @@
     <view class="quick-item" bindtap="goMood">
       <view class="quick-icon">🌿</view>
       <text class="quick-text">情绪打卡</text>
+    </view>
+    <view class="quick-item" bindtap="goAssessment">
+      <view class="quick-icon">📝</view>
+      <text class="quick-text">心理自评</text>
     </view>
   </view>
 </view>

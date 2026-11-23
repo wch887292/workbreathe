@@ -67,6 +67,14 @@
 - 2026-11-22：吴总拍板方向=25-40岁职场喘息 + AI导师真接。止血完成（下发fhcode执行+助手核验）：修SQL忽略/首个commit 0d1a4e8/JWT去硬编码+H2console关/3306仅本机/冥想计时bug/lazyCodeLoading。质检发现并补修JWT去默认值导致的local启动回归（application-local.yml加local专用密钥，生产仍强制env注入）。
 - 已完成止血=体检报告"第二步"。下一步立基：PRD裁决+真接通义千问+补API/DB+重做财务模型；再合规加固。
 
+## 技术栈（更新：AI供应商改为硅基流动）
+- AI：硅基流动 SiliconFlow（OpenAI兼容，api.siliconflow.cn/v1；默认模型Qwen/Qwen2.5-7B-Instruct；环境变量SILICONFLOW_API_KEY/MODEL/BASE_URL；未配Key降级演示）。原通义千问方案已弃用。
+
+## 重大更新（续2）
+- 2026-11-22第二轮：commit 40e894f。①AI导师真接硅基流动（RestTemplate直连OpenAI兼容接口+新建对话页+{reply}契约统一，编译+local启动验证通过）②财务模型重做（统一10万×5%×120=60万主模型，LTV/CAC 32x→8x，估值去5xPS，回报60x→9x）③合规加固（敏感信息单独同意/不满14专门规则/数据留存15工作日/L1-L5分级/危机热线/免责改合理限度/占位符填真实值，前端.js文案同步）④清理7个临时goal文件+H2 db移出版本库。
+- 【分工实战】fhcode在长md文档上易退化空转（edit_file失败+read限流+供应商欠费轮换），助手TaskStop后亲自Edit兜底，验证产物必须查磁盘不信status。
+- 【遗留】前端敏感信息单独勾选弹窗(代码层)未实现，仅文案区分；8-13的30-50岁研究报告未裁决归档。
+
 ## 更新时间
-- 2026-11-22：全项目体检 + 止血改造完成 + 首个git commit(0d1a4e8)
+- 2026-11-22：全项目体检 + 止血(0d1a4e8) + AI真接硅基流动/财务/合规/清理(40e894f)
 - 2026-08-11：修复 WXML 编译错误（可选链 `?.`）

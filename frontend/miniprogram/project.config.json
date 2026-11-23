@@ -1,5 +1,5 @@
 {
-  "description": "AI职场待机模式 (AI Standby Mode) 小程序 - 前后端隔离（演示）版本",
+  "description": "职场待机AI搭子 小程序 - 前后端隔离（演示）版本",
   "miniprogramRoot": "./",
   "compileType": "miniprogram",
   "projectname": "ai-standby",

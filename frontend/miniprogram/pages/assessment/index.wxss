@@ -1,0 +1,244 @@
+/* 职场待机AI搭子 - 心理自评页样式（深色科技风） */
+
+.container {
+  min-height: 100vh;
+  padding: 28rpx 28rpx 60rpx;
+  background: linear-gradient(180deg, #0a0e1a 0%, #131a2e 100%);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.muted {
+  font-size: 24rpx;
+  color: #94a3b8;
+  margin-top: 8rpx;
+}
+
+/* 量表切换 */
+.scale-tabs {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.scale-tab {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  color: #94a3b8;
+  padding: 18rpx 0;
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.scale-tab-active {
+  color: #c7d2fe;
+  border-color: rgba(129, 140, 248, 0.6);
+  background: rgba(129, 140, 248, 0.12);
+}
+
+.scale-tip {
+  font-size: 22rpx;
+  color: #64748b;
+  margin-top: 18rpx;
+  line-height: 1.6;
+}
+
+/* 题目 */
+.question-item {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+.question-item:last-child {
+  border-bottom: none;
+}
+
+.question-title {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.q-index {
+  flex-shrink: 0;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: rgba(129, 140, 248, 0.18);
+  color: #c7d2fe;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  margin-top: 2rpx;
+}
+
+.q-text {
+  font-size: 28rpx;
+  color: #e2e8f0;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.option-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #94a3b8;
+  padding: 14rpx 22rpx;
+  border-radius: 10rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.custom-radio {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.option-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(148, 163, 184, 0.5);
+  margin-right: 12rpx;
+  box-sizing: border-box;
+}
+
+.option-active {
+  color: #c7d2fe;
+  border-color: rgba(129, 140, 248, 0.7);
+  background: rgba(129, 140, 248, 0.12);
+}
+
+.option-active .option-dot {
+  border-color: #818cf8;
+  background: #818cf8;
+}
+
+/* 按钮 */
+.btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #e11d48, #f43f5e);
+  color: #ffffff;
+}
+
+.btn-outline {
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+}
+
+/* 结果区 */
+.result-card {
+  border-color: rgba(129, 140, 248, 0.3);
+}
+
+.crisis-alert {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx;
+  border-radius: 14rpx;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1rpx solid rgba(244, 63, 94, 0.5);
+  margin-bottom: 24rpx;
+}
+
+.crisis-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.crisis-body {
+  flex: 1;
+}
+
+.crisis-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fecdd3;
+  line-height: 1.5;
+}
+
+.crisis-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #fda4af;
+  margin-top: 8rpx;
+  line-height: 1.6;
+}
+
+.result-score {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 12rpx;
+}
+
+.score-value {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #818cf8;
+}
+
+.score-max {
+  font-size: 28rpx;
+  color: #64748b;
+}
+
+.result-level {
+  font-size: 28rpx;
+  color: #e2e8f0;
+  margin-bottom: 16rpx;
+}
+
+.result-advice {
+  font-size: 26rpx;
+  color: #94a3b8;
+  line-height: 1.7;
+}
+
+.safe-bottom {
+  height: 40rpx;
+}

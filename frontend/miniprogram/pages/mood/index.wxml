@@ -40,7 +40,7 @@
   <view class="card tag-card">
     <text class="section-title">触发因素</text>
     <view class="tag-list">
-      <view class="tag {{selectedTags.indexOf(t) >= 0 ? 'tag-active' : ''}}" wx:for="{{allTags}}" wx:key="index" bindtap="toggleTag" data-tag="{{item}}">
+      <view class="tag {{tagActive[item] ? 'tag-active' : ''}}" wx:for="{{allTags}}" wx:key="index" bindtap="toggleTag" data-tag="{{item}}">
         {{item}}
       </view>
     </view>

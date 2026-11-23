@@ -1,0 +1,75 @@
+<!-- 职场待机AI搭子 - 心理自评页 -->
+<view class="container">
+
+  <!-- 量表切换 -->
+  <view class="card scale-card">
+    <view class="card-header">
+      <text class="title">心理自评</text>
+      <text class="muted">{{scaleDesc}}</text>
+    </view>
+    <view class="scale-tabs">
+      <view class="scale-tab {{scale === 'phq9' ? 'scale-tab-active' : ''}}" bindtap="switchScale" data-scale="phq9">PHQ-9 抑郁筛查</view>
+      <view class="scale-tab {{scale === 'gad7' ? 'scale-tab-active' : ''}}" bindtap="switchScale" data-scale="gad7">GAD-7 焦虑筛查</view>
+    </view>
+    <view class="scale-tip">本量表仅作自我参考，不能替代专业心理评估。</view>
+  </view>
+
+  <!-- 题目区 -->
+  <block wx:if="{{!showResultView}}">
+    <view class="card question-card">
+      <view class="question-item" wx:for="{{questions}}" wx:key="index">
+        <view class="question-title">
+          <text class="q-index">{{index + 1}}</text>
+          <text class="q-text">{{item}}</text>
+        </view>
+        <radio-group class="option-group" bindchange="onOption" data-q="{{index}}">
+          <label class="option-item {{answers[index] === idx ? 'option-active' : ''}}" wx:for="{{options}}" wx:for-item="opt" wx:for-index="idx" wx:key="*this">
+            <radio value="{{idx}}" checked="{{answers[index] === idx}}" color="#818cf8" class="custom-radio" />
+            <view class="option-dot"></view>
+            <text>{{opt}}</text>
+          </label>
+        </radio-group>
+      </view>
+    </view>
+
+    <view class="btn primary" bindtap="showResult" style="width:100%;margin-top:8rpx;">
+      查看结果
+    </view>
+  </block>
+
+  <!-- 结果区 -->
+  <block wx:if="{{showResultView && result}}">
+    <view class="card result-card">
+      <view class="card-header">
+        <text class="title">{{result.scaleName}} 测评结果</text>
+      </view>
+
+      <!-- 危机提示（PHQ-9 第9题 > 0 或总分 >= 15） -->
+      <view class="crisis-alert" wx:if="{{result.crisisFlag}}">
+        <view class="crisis-icon">⚠️</view>
+        <view class="crisis-body">
+          <text class="crisis-title" wx:if="{{result.crisisReason === 'selfharm'}}">您提到有伤害自己的想法，请立即联系专业帮助</text>
+          <text class="crisis-title" wx:else>您最近的情绪负担较重，建议联系专业帮助</text>
+          <text class="crisis-desc">这不是您的错，请一定拨打下方热线，让专业的人陪您度过此刻。</text>
+        </view>
+      </view>
+
+      <view class="result-score">
+        <text class="score-value">{{result.total}}</text>
+        <text class="score-max"> / {{result.maxScore}}</text>
+      </view>
+      <view class="result-level">分级结论：{{result.level}}</view>
+      <view class="result-advice">{{result.advice}}</view>
+
+      <view class="btn btn-danger" bindtap="openCrisis" style="width:100%;margin-top:24rpx;">
+        联系危机干预热线
+      </view>
+      <view class="btn-outline" bindtap="backToEdit" style="width:100%;margin-top:16rpx;">
+        返回修改
+      </view>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </block>
+
+</view>

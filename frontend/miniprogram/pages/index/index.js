@@ -130,5 +130,9 @@ Page({
 
   goAI: function () {
     wx.navigateTo({ url: '/pages/ai/index' });
+  },
+
+  goAssessment: function () {
+    wx.navigateTo({ url: '/pages/assessment/index' });
   }
 });
