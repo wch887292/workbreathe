@@ -31,3 +31,6 @@ build/
 # 微信小程序 CI 上传密钥与依赖（敏感，勿入库）
 miniprogram/ci/private.key
 miniprogram/ci/node_modules/
+
+# 桌面控制诊断截图（临时产物，勿入库）
+.workbuddy/screen-*.png
