@@ -1,6 +1,6 @@
 # 职场喘息 WorkBreathe 后端镜像
-# 公司：晋江市飞虹智科技企业管理有限公司
-# 中心：飞扬企源研发中心
+# 公司：晋江市虹启智信息咨询工作室
+# 中心：飞扬研发中心
 # 负责人：吴赐虹
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /build

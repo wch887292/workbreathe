@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 职场喘息 WorkBreathe - 一键部署脚本
-# 公司：晋江市飞虹智科技企业管理有限公司 | 飞扬企源研发中心 | 吴赐虹
+# 公司：晋江市虹启智信息咨询工作室 | 飞扬研发中心 | 吴赐虹
 #
 # 前置：已安装 Docker 与 docker compose；已准备 deploy/.env
 # 用法：bash deploy/scripts/deploy.sh

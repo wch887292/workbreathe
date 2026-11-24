@@ -65,7 +65,7 @@
   <!-- 署名 -->
   <view class="footer">
     <text class="footer-text">职场待机AI搭子</text>
-    <text class="footer-sub">晋江市飞虹智科技企业管理有限公司</text>
-    <text class="footer-sub">飞扬企源研发中心 · 负责人 吴赐虹</text>
+    <text class="footer-sub">晋江市虹启智信息咨询工作室</text>
+    <text class="footer-sub">飞扬研发中心 · 负责人 吴赐虹</text>
   </view>
 </view>

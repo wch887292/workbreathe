@@ -1,5 +1,5 @@
 // AI职场待机模式 (AI Standby Mode) - 情绪打卡页
-// 公司：晋江市飞虹智科技企业管理有限公司 / 飞扬企源研发中心 / 负责人：吴赐虹
+// 公司：晋江市虹启智信息咨询工作室 / 飞扬研发中心 / 负责人：吴赐虹
 const api = require('../../api/index.js');
 var consent = require('../../utils/consent.js');
 

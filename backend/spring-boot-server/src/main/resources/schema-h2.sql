@@ -1,6 +1,6 @@
 -- AI职场待机模式 (AI Standby Mode) 本地 H2 建表脚本（MySQL 兼容模式）
--- 公司：晋江市飞虹智科技企业管理有限公司
--- 中心：飞扬企源研发中心
+-- 公司：晋江市虹启智信息咨询工作室
+-- 中心：飞扬研发中心
 -- 负责人：吴赐虹
 -- 说明：由 init.sql 裁剪而来，移除 CREATE DATABASE/USE 与 ENGINE/CHARSET 等 MySQL 专有语法，
 --       仅用于本地 local profile 快速启动；生产请用 sql/init.sql + MySQL。

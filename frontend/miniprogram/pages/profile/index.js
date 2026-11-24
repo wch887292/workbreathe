@@ -1,5 +1,5 @@
 // AI职场待机模式 (AI Standby Mode) - 我的页
-// 公司：晋江市飞虹智科技企业管理有限公司 / 飞扬企源研发中心 / 负责人：吴赐虹
+// 公司：晋江市虹启智信息咨询工作室 / 飞扬研发中心 / 负责人：吴赐虹
 const api = require('../../api/index.js');
 var consent = require('../../utils/consent.js');
 
@@ -81,7 +81,7 @@ Page({
   about() {
     wx.showModal({
       title: '关于AI职场待机模式',
-      content: 'AI职场待机模式 (AI Standby Mode)\n晋江市飞虹智科技企业管理有限公司\n飞扬企源研发中心 · 负责人 吴赐虹\n版本 v1.0.0',
+      content: 'AI职场待机模式 (AI Standby Mode)\n晋江市虹启智信息咨询工作室\n飞扬研发中心 · 负责人 吴赐虹\n版本 v1.0.0',
       showCancel: false
     });
   }
