@@ -1,0 +1,31 @@
+<Slide padding='60px' style={{ background: '#0E1424' }}>
+  {/* 背景弥散 + 右上呼吸环 */}
+  <Box style={{ position: 'absolute', top: 30, right: 70, width: 240, height: 240, borderRadius: '50%', background: 'radial-gradient(circle at center, #6366f1 0%, rgba(99,102,241,0) 70%)', opacity: 0.4 }} />
+  <Box style={{ position: 'absolute', top: 60, right: 100, width: 180, height: 180 }}>
+    <svg width={180} height={180} viewBox='0 0 180 180'>
+      <circle cx='90' cy='90' r='80' fill='none' stroke='#2a3552' strokeWidth='6' />
+      <path d='M90 10 A80 80 0 1 1 10 90' fill='none' stroke='#2dd4bf' strokeWidth='6' strokeLinecap='round' />
+      <circle cx='90' cy='90' r='52' fill='#182038' />
+      <circle cx='90' cy='90' r='18' fill='none' stroke='#a5b4fc' strokeWidth='3' />
+      <circle cx='90' cy='90' r='7' fill='#2dd4bf' />
+    </svg>
+  </Box>
+
+  {/* 主内容 */}
+  <Box style={{ position: 'relative', zIndex: 2, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+    <Box style={{ width: 84, height: 6, borderRadius: 3, background: '#2dd4bf', marginBottom: 28 }} />
+    <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#e8ecf7', lineHeight: 1.3 }}>
+      让每个职场人，<br />
+      都有<span style={{ color: '#6366f1' }}>按下暂停</span>的权力
+    </Text>
+    <Text style={{ fontSize: 22, color: '#8b95b8', marginTop: 24, letterSpacing: 2 }}>
+      累了，就待机一会儿。
+    </Text>
+
+    {/* 署名 + 比赛 */}
+    <Box style={{ position: 'absolute', bottom: 60, left: 60, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 15, color: '#8b95b8' }}>晋江市虹启智信息咨询工作室 · 飞扬研发中心 · 吴赐虹</Text>
+      <Text style={{ fontSize: 15, color: '#8b95b8' }}>OpenCSG 开放引力全球黑客松 · OPC 创新巡回大赛（盐城站）</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,58 @@
+<Slide padding='60px' style={{ background: '#0E1424' }}>
+  <Box style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <Text style={{ fontSize: 16, color: '#a5b4fc', letterSpacing: 3, fontWeight: 'bold' }}>CORE · AI 导师</Text>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#e8ecf7' }}>不只是回答，是接住你的情绪</Text>
+    <Box style={{ width: 90, height: 4, borderRadius: 2, background: '#6366f1' }} />
+  </Box>
+
+  <Box style={{ display: 'flex', flexDirection: 'row', gap: 44, marginTop: 40, flex: 1 }}>
+    {/* 左：真实对话气泡 */}
+    <Box style={{ flex: 1, background: '#182038', borderRadius: 20, padding: 30, display: 'flex', flexDirection: 'column', gap: 18 }}>
+      {/* AI 头像条 */}
+      <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <Box style={{ width: 40, height: 40, borderRadius: '50%', background: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#fff' }}>搭</Text>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#8b95b8' }}>AI 导师 · 内置演示模式</Text>
+      </Box>
+      {/* 用户气泡（右） */}
+      <Box style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <Box style={{ width: 340, background: '#2a3552', borderRadius: 16, borderBottomRightRadius: 4, padding: 14 }}>
+          <Text style={{ fontSize: 16, color: '#e8ecf7', lineHeight: 1.5 }}>又失眠了，脑子里全是明天的事</Text>
+        </Box>
+      </Box>
+      {/* AI 气泡（左） */}
+      <Box style={{ display: 'flex', justifyContent: 'flex-start' }}>
+        <Box style={{ width: 360, background: '#1E2840', borderRadius: 16, borderBottomLeftRadius: 4, padding: 14 }}>
+          <Text style={{ fontSize: 16, color: '#e8ecf7', lineHeight: 1.5 }}>
+            睡不着的夜晚真的很磨人。睡前半小时把手机放到够不到的地方，做几次身体扫描放松。<br />
+            <span style={{ color: '#a5b4fc' }}>你一般几点才开始困？</span>
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+
+    {/* 右：能力说明 */}
+    <Box style={{ width: 420, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 20 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#e8ecf7' }}>它怎么做到「接住」</Text>
+      <Box style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', gap: 14 }}>
+          <Box style={{ width: 4, height: 40, borderRadius: 2, background: '#6366f1' }} />
+          <Text style={{ fontSize: 17, color: '#e8ecf7', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>12 类职场情绪意图</span>识别，先共情、再给可行动的小步骤，最后温和追问</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', gap: 14 }}>
+          <Box style={{ width: 4, height: 40, borderRadius: 2, background: '#f59e0b' }} />
+          <Text style={{ fontSize: 17, color: '#e8ecf7', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>危机最高优先</span>：命中「自伤 / 活着没意义」等，立即给双热线兜底</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', gap: 14 }}>
+          <Box style={{ width: 4, height: 40, borderRadius: 2, background: '#2dd4bf' }} />
+          <Text style={{ fontSize: 17, color: '#e8ecf7', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>对话去重 + 连续消极关怀</span>，连续 3 轮自动追加安抚</Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 24, right: 60 }}>
+    <Text style={{ fontSize: 14, color: '#8b95b8' }}>职场待机AI搭子 · AI 导师对话引擎</Text>
+  </Box>
+</Slide>

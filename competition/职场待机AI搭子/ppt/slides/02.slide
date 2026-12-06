@@ -1,0 +1,43 @@
+<Slide padding='60px' style={{ background: '#0E1424' }}>
+  {/* 顶部标题组 */}
+  <Box style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <Text style={{ fontSize: 16, color: '#a5b4fc', letterSpacing: 3, fontWeight: 'bold' }}>PAIN POINT</Text>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#e8ecf7' }}>职场人，正在集体「断电」</Text>
+    <Box style={{ width: 90, height: 4, borderRadius: 2, background: '#6366f1' }} />
+  </Box>
+
+  {/* 巨字冲击区 + 右侧三个小数据 */}
+  <Box style={{ display: 'flex', flexDirection: 'row', gap: 56, marginTop: 48, flex: 1, alignItems: 'center' }}>
+    {/* 左：满版巨字 */}
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <Text style={{ fontSize: 184, fontWeight: 'bold', color: '#6366f1', lineHeight: 0.9 }}>
+        93.8<span style={{ fontSize: 72, verticalAlign: 'super', color: '#a5b4fc' }}>%</span>
+      </Text>
+      <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#e8ecf7' }}>的职场人有职业倦怠感</Text>
+      <Text style={{ fontSize: 18, color: '#8b95b8', lineHeight: 1.6 }}>
+        不是不想努力，而是心先累了。情绪无处安放，是这一代职场人最普遍的隐痛。
+      </Text>
+    </Box>
+
+    {/* 右：三个扎心数据竖排 */}
+    <Box style={{ display: 'flex', flexDirection: 'column', gap: 28, width: 360 }}>
+      <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 20, background: '#182038', borderRadius: 12, padding: 22 }}>
+        <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#f59e0b', width: 130 }}>40.1%</Text>
+        <Text style={{ fontSize: 18, color: '#e8ecf7', lineHeight: 1.4 }}>深陷隐形加班，下班仍在线</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 20, background: '#182038', borderRadius: 12, padding: 22 }}>
+        <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#f59e0b', width: 130 }}>46%</Text>
+        <Text style={{ fontSize: 18, color: '#e8ecf7', lineHeight: 1.4 }}>职场人际复杂，压力隐形</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 20, background: '#182038', borderRadius: 12, padding: 22 }}>
+        <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#f59e0b', width: 130 }}>93.8%</Text>
+        <Text style={{ fontSize: 18, color: '#e8ecf7', lineHeight: 1.4 }}>职业倦怠，意义感缺失</Text>
+      </Box>
+    </Box>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', bottom: 24, right: 60 }}>
+    <Text style={{ fontSize: 14, color: '#8b95b8' }}>数据来源：项目前期职场焦虑调研（25–40 岁都市白领样本）</Text>
+  </Box>
+</Slide>

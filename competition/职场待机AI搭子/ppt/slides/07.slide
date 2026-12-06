@@ -1,0 +1,61 @@
+<Slide padding='60px' style={{ background: '#0E1424' }}>
+  {/* 顶部标题组 */}
+  <Box style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <Text style={{ fontSize: 16, color: '#a5b4fc', letterSpacing: 3, fontWeight: 'bold' }}>TECH · 模型接入</Text>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#e8ecf7' }}>基于 OpenCSG 平台模型，离线引擎兜底</Text>
+    <Box style={{ width: 90, height: 4, borderRadius: 2, background: '#6366f1' }} />
+    <Text style={{ fontSize: 18, color: '#8b95b8', lineHeight: 1.6 }}>AI 导师核心对话能力，通过 OpenCSG AI Gateway 调用平台大模型；断网 / 未授权时降级内置离线引擎，体验不中断。</Text>
+  </Box>
+
+  <Box style={{ display: 'flex', flexDirection: 'row', gap: 32, marginTop: 36, flex: 1 }}>
+    {/* 左：调用链路 */}
+    <Box style={{ flex: 1, background: '#182038', borderRadius: 18, padding: 28, display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#e8ecf7' }}>调用方式</Text>
+      <Box style={{ background: '#0E1424', borderRadius: 12, padding: 16 }}>
+        <Text style={{ fontSize: 14, color: '#8b95b8', letterSpacing: 1, fontWeight: 'bold' }}>OPENAI 兼容 · CHAT/COMPLETIONS</Text>
+        <Box style={{ marginTop: 10 }}>
+          <Text style={{ fontSize: 14, color: '#a5b4fc', lineHeight: 1.8 }}>
+            POST /chat/completions<br />
+            base_url = https://opencsg.com/aigateway/v1<br />
+            Authorization: Bearer 密钥<br />
+            model = James/GLM-5.3-Flash-IQ2_XXS
+          </Text>
+        </Box>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'row', gap: 10 }}>
+        <Box style={{ flex: 1, background: '#1E2840', borderRadius: 10, padding: 12 }}>
+          <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#2dd4bf' }}>密钥走环境变量</Text>
+          <Text style={{ fontSize: 13, color: '#8b95b8' }}>不入公开仓库，红线合规</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#1E2840', borderRadius: 10, padding: 12 }}>
+          <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#f59e0b' }}>未配 Key 自动降级</Text>
+          <Text style={{ fontSize: 13, color: '#8b95b8' }}>内置离线引擎承接</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    {/* 右：离线兜底 */}
+    <Box style={{ width: 460, background: '#1E2840', borderRadius: 18, padding: 28, display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#e8ecf7' }}>内置离线对话引擎</Text>
+      <Text style={{ fontSize: 15, color: '#8b95b8', lineHeight: 1.6 }}>零成本、断网可用的「兜底层」，让 demo 在任何环境都能跑通。</Text>
+      <Box style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', gap: 12 }}>
+          <Box style={{ width: 4, height: 34, borderRadius: 2, background: '#6366f1' }} />
+          <Text style={{ fontSize: 15, color: '#e8ecf7', lineHeight: 1.5 }}>12 类职场情绪意图识别</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', gap: 12 }}>
+          <Box style={{ width: 4, height: 34, borderRadius: 2, background: '#f59e0b' }} />
+          <Text style={{ fontSize: 15, color: '#e8ecf7', lineHeight: 1.5 }}>危机词最高优先 + 双热线兜底</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', gap: 12 }}>
+          <Box style={{ width: 4, height: 34, borderRadius: 2, background: '#2dd4bf' }} />
+          <Text style={{ fontSize: 15, color: '#e8ecf7', lineHeight: 1.5 }}>对话去重 + 连续消极关怀</Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 24, right: 60 }}>
+    <Text style={{ fontSize: 14, color: '#8b95b8' }}>职场待机AI搭子 · 基于 OpenCSG 平台模型</Text>
+  </Box>
+</Slide>

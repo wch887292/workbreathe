@@ -1,0 +1,67 @@
+<Slide padding='60px' style={{ background: '#0E1424' }}>
+  {/* 顶部标题组 */}
+  <Box style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <Text style={{ fontSize: 16, color: '#a5b4fc', letterSpacing: 3, fontWeight: 'bold' }}>BUSINESS · 商业模式 & 进展</Text>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#e8ecf7' }}>能跑通价值，也能跑通生意</Text>
+    <Box style={{ width: 90, height: 4, borderRadius: 2, background: '#6366f1' }} />
+  </Box>
+
+  <Box style={{ display: 'flex', flexDirection: 'row', gap: 40, marginTop: 36, flex: 1 }}>
+    {/* 左：商业模式 */}
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#e8ecf7' }}>双引擎变现</Text>
+      <Box style={{ display: 'flex', flexDirection: 'row', gap: 16 }}>
+        <Box style={{ flex: 1, background: '#182038', borderRadius: 14, padding: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 14, color: '#a5b4fc', fontWeight: 'bold' }}>C 端订阅</Text>
+          <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#e8ecf7' }}>¥199<span style={{ fontSize: 14, color: '#8b95b8' }}>/年</span></Text>
+          <Text style={{ fontSize: 13, color: '#8b95b8' }}>或 ¥29/月，个人自助订阅</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#182038', borderRadius: 14, padding: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 14, color: '#2dd4bf', fontWeight: 'bold' }}>B 端企业采购</Text>
+          <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#e8ecf7' }}>¥50–100<span style={{ fontSize: 14, color: '#8b95b8' }}>/人/年</span></Text>
+          <Text style={{ fontSize: 13, color: '#8b95b8' }}>企业 EAP 批量采购，规模化获客</Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#1E2840', borderRadius: 12, padding: 16 }}>
+        <Text style={{ fontSize: 15, color: '#8b95b8', lineHeight: 1.7 }}>
+          <span style={{ color: '#f59e0b', fontWeight: 'bold' }}>LTV/CAC 测算</span>：单用户 LTV 约 ¥60，获客成本约 ¥7.5，比值 8x，模型健康。
+        </Text>
+      </Box>
+    </Box>
+
+    {/* 右：赛期已完成 */}
+    <Box style={{ width: 480, background: '#182038', borderRadius: 16, padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#e8ecf7' }}>赛期已落地</Text>
+      <Box style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', gap: 12 }}>
+          <Box style={{ width: 24, height: 24, borderRadius: '50%', background: '#2dd4bf', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width={14} height={14} viewBox='0 0 24 24'><path d='M5 12l5 5L20 7' fill='none' stroke='#0E1424' strokeWidth='3' /></svg>
+          </Box>
+          <Text style={{ fontSize: 15, color: '#e8ecf7' }}>12 页小程序（首页 / AI 对话 / 自评 / 危机干预）</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', gap: 12 }}>
+          <Box style={{ width: 24, height: 24, borderRadius: '50%', background: '#2dd4bf', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width={14} height={14} viewBox='0 0 24 24'><path d='M5 12l5 5L20 7' fill='none' stroke='#0E1424' strokeWidth='3' /></svg>
+          </Box>
+          <Text style={{ fontSize: 15, color: '#e8ecf7' }}>内置离线引擎 + OpenCSG 模型接入，断网可用</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', gap: 12 }}>
+          <Box style={{ width: 24, height: 24, borderRadius: '50%', background: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width={14} height={14} viewBox='0 0 24 24'><path d='M5 12l5 5L20 7' fill='none' stroke='#0E1424' strokeWidth='3' /></svg>
+          </Box>
+          <Text style={{ fontSize: 15, color: '#e8ecf7' }}>合规四件套（敏感同意 / 未成年人 / 留存 / 免责）</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', gap: 12 }}>
+          <Box style={{ width: 24, height: 24, borderRadius: '50%', background: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width={14} height={14} viewBox='0 0 24 24'><path d='M5 12l5 5L20 7' fill='none' stroke='#0E1424' strokeWidth='3' /></svg>
+          </Box>
+          <Text style={{ fontSize: 15, color: '#e8ecf7' }}>财务模型重做 + 合规加固，git 干净可部署</Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 24, right: 60 }}>
+    <Text style={{ fontSize: 14, color: '#8b95b8' }}>职场待机AI搭子 · 商业模式与赛期进展</Text>
+  </Box>
+</Slide>

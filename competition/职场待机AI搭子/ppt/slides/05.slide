@@ -1,0 +1,56 @@
+<Slide padding='60px' style={{ background: '#0E1424' }}>
+  {/* 顶部标题组 */}
+  <Box style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <Text style={{ fontSize: 16, color: '#a5b4fc', letterSpacing: 3, fontWeight: 'bold' }}>CORE · 自评 & 危机干预</Text>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#e8ecf7' }}>一条暖色的「生命线」，关键时刻接住你</Text>
+    <Box style={{ width: 90, height: 4, borderRadius: 2, background: '#f59e0b' }} />
+  </Box>
+
+  <Box style={{ display: 'flex', flexDirection: 'row', gap: 40, marginTop: 36, flex: 1 }}>
+    {/* 左：自评工具 */}
+    <Box style={{ width: 520, display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <Box style={{ width: 8, height: 36, borderRadius: 4, background: '#2dd4bf' }} />
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#e8ecf7' }}>情绪自评 · 看见自己</Text>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'row', gap: 18 }}>
+        <Box style={{ flex: 1, background: '#182038', borderRadius: 14, padding: 20, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#2dd4bf' }}>PHQ-9</Text>
+          <Text style={{ fontSize: 15, color: '#8b95b8', lineHeight: 1.5 }}>抑郁倾向自评，9 题 3 分钟</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#182038', borderRadius: 14, padding: 20, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#a5b4fc' }}>GAD-7</Text>
+          <Text style={{ fontSize: 15, color: '#8b95b8', lineHeight: 1.5 }}>焦虑倾向自评，7 题 2 分钟</Text>
+        </Box>
+      </Box>
+      <Text style={{ fontSize: 16, color: '#8b95b8', lineHeight: 1.7 }}>把模糊的「不舒服」变成可读的分数，让求助变得具体、不丢人。</Text>
+    </Box>
+
+    {/* 右：生命线视觉 */}
+    <Box style={{ flex: 1, background: '#1E2840', borderRadius: 18, padding: 30, display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#f59e0b' }}>当情绪跌破阈值，立即亮出生命线</Text>
+      <svg width={420} height={70} viewBox='0 0 420 70'>
+        <line x1='10' y1='35' x2='410' y2='35' stroke='#2a3552' strokeWidth='4' />
+        <line x1='10' y1='35' x2='410' y2='35' stroke='#f59e0b' strokeWidth='4' strokeDasharray='14 10' opacity='0.85' />
+        <circle cx='120' cy='35' r='7' fill='#2dd4bf' />
+        <circle cx='250' cy='35' r='7' fill='#f59e0b' />
+        <circle cx='360' cy='35' r='7' fill='#f43f5e' />
+      </svg>
+      <Box style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12, background: '#182038', borderRadius: 12, padding: 14 }}>
+          <Text style={{ fontSize: 15, color: '#f59e0b', width: 110, fontWeight: 'bold' }}>心理援助热线</Text>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#e8ecf7' }}>400-161-9995</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12, background: '#182038', borderRadius: 12, padding: 14 }}>
+          <Text style={{ fontSize: 15, color: '#f59e0b', width: 110, fontWeight: 'bold' }}>北京心理热线</Text>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#e8ecf7' }}>010-82951332</Text>
+        </Box>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#8b95b8', lineHeight: 1.5 }}>危机识别最高优先：命中「自伤 / 活着没意义」等关键词，系统立即置顶双热线。</Text>
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 24, right: 60 }}>
+    <Text style={{ fontSize: 14, color: '#8b95b8' }}>职场待机AI搭子 · 自评与危机干预</Text>
+  </Box>
+</Slide>
