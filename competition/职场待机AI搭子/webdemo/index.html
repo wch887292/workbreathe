@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>职场待机AI搭子 · 累了，就待机一会儿</title>
+<!-- 公司：晋江市虹启智信息咨询工作室 / 飞扬研发中心 / 负责人：吴赐虹 -->
+<!-- 比赛 demo：OpenCSG 开放引力全球黑客松 · OPC 创新巡回大赛（盐城站） -->
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">职场待机AI搭子</span>
+      <span class="brand-tag">累了，就待机一会儿</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-page="home">首页</button>
+      <button class="nav-btn" data-page="ai">AI 搭子</button>
+      <button class="nav-btn" data-page="assessment">心理自评</button>
+      <button class="nav-btn" data-page="crisis">危机干预</button>
+    </nav>
+    <div class="ai-status" id="aiStatus" title="AI 引擎状态">●</div>
+  </header>
+
+  <main class="main">
+    <!-- 首页 -->
+    <section class="page" id="page-home">
+      <div class="hero">
+        <div class="ring-wrap" aria-hidden="true">
+          <div class="ring">
+            <svg viewBox="0 0 160 160" width="160" height="160">
+              <circle cx="80" cy="80" r="70" fill="none" stroke="#2a3552" stroke-width="6"></circle>
+              <path d="M80 10 A70 70 0 1 1 10 80" fill="none" stroke="#6366f1" stroke-width="6" stroke-linecap="round" class="ring-arc"></path>
+              <circle cx="80" cy="80" r="46" fill="#182038"></circle>
+              <circle cx="80" cy="80" r="16" fill="none" stroke="#a5b4fc" stroke-width="3"></circle>
+              <circle cx="80" cy="80" r="6" fill="#2dd4bf" class="ring-core"></circle>
+            </svg>
+          </div>
+        </div>
+        <h1 class="hero-title">累了，就待机一会儿</h1>
+        <p class="hero-sub">面向 25–40 岁都市白领的职场心理喘息助手<br/>AI 导师 · 心理自评 · 危机干预，三位一体</p>
+        <div class="hero-actions">
+          <button class="btn-primary" data-goto="ai">开始和 AI 搭子聊聊</button>
+          <button class="btn-ghost" data-goto="assessment">做一份心理自评</button>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-ic ic-ind">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 4h16v4H4zM4 10h16v4H4zM4 16h10v4H4z" fill="#fff"/></svg>
+          </div>
+          <h3>工具</h3>
+          <p>工时记录 / 冥想放松 / 情绪打卡 / 心理自评，把「喘口气」变成可操作的动作</p>
+        </div>
+        <div class="card">
+          <div class="card-ic ic-teal">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5" fill="none" stroke="#0E1424" stroke-width="2"/></svg>
+          </div>
+          <h3>内容</h3>
+          <p>情绪课程 / 自助练习 / 危机干预指引，专业而温和，把知识变成陪伴</p>
+        </div>
+        <div class="card">
+          <div class="card-ic ic-amber">
+            <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="9" cy="9" r="3" fill="#0E1424"/><circle cx="16" cy="12" r="2.5" fill="#0E1424"/><path d="M4 19c0-3 2.5-5 5-5s5 2 5 5M15 19c0-2 1.5-4 3.5-4S21 17 21 19" fill="none" stroke="#0E1424" stroke-width="2"/></svg>
+          </div>
+          <h3>社群</h3>
+          <p>同频陪伴 / 打卡互助，让「不孤单」成为治愈的一部分</p>
+        </div>
+      </div>
+
+      <div class="data-strip">
+        <div class="data-item"><span class="num amber">93.8%</span><span class="cap">职场人有职业倦怠感</span></div>
+        <div class="data-item"><span class="num amber">40.1%</span><span class="cap">深陷隐形加班</span></div>
+        <div class="data-item"><span class="num amber">46%</span><span class="cap">职场人际复杂高压</span></div>
+      </div>
+    </section>
+
+    <!-- AI 搭子 -->
+    <section class="page hidden" id="page-ai">
+      <div class="demo-tip" id="aiDemoTip">当前为内置演示模式 · 回复由本地引擎生成，非真人咨询</div>
+      <div class="chat-scroll" id="chatScroll">
+        <div class="chat-msgs" id="chatMsgs"></div>
+      </div>
+      <div class="input-bar">
+        <input class="input-field" id="chatInput" type="text" placeholder="说点什么，让我陪你聊聊" />
+        <button class="send-btn" id="sendBtn">发送</button>
+      </div>
+    </section>
+
+    <!-- 心理自评 -->
+    <section class="page hidden" id="page-assessment">
+      <div class="assess-head">
+        <div class="scale-tabs">
+          <button class="scale-tab active" data-scale="phq9">PHQ-9 抑郁筛查</button>
+          <button class="scale-tab" data-scale="gad7">GAD-7 焦虑筛查</button>
+        </div>
+        <div class="assess-meta">
+          <span id="assessTitle">PHQ-9 抑郁筛查</span>
+          <span id="assessDesc" class="muted">9 题，约 2 分钟</span>
+        </div>
+      </div>
+      <div id="assessBody"></div>
+      <div id="assessResult" class="hidden"></div>
+      <div class="assess-actions">
+        <button class="btn-primary" id="assessSubmit">查看结果</button>
+      </div>
+      <p class="disclaimer">本测评结果仅供自我觉察参考，不构成医学诊断或替代专业诊疗。</p>
+    </section>
+
+    <!-- 危机干预 -->
+    <section class="page hidden" id="page-crisis">
+      <div class="crisis-hero">
+        <div class="crisis-hero-ic" aria-hidden="true">🤝</div>
+        <div class="crisis-hero-text">你并不孤单，现在就有人愿意听你说。</div>
+        <div class="crisis-hero-sub">此刻的难受是真实的，但请相信，它并不是无法渡过的。</div>
+      </div>
+      <div class="crisis-card">
+        <div class="crisis-card-head"><span class="title">心理援助热线</span><span class="muted">点击即可拨打</span></div>
+        <div id="hotlineList"></div>
+      </div>
+      <div class="crisis-card">
+        <div class="crisis-card-head"><span class="title">此刻可以做的事</span></div>
+        <ul id="actionList" class="action-list"></ul>
+      </div>
+      <p class="disclaimer crisis-disclaimer">本页不能替代专业心理救助。如果您或他人正处于危险中，请立即拨打 110 / 120 或前往就近医院急诊。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>晋江市虹启智信息咨询工作室 · 飞扬研发中心 · 吴赐虹</span>
+    <span class="footer-sub">OpenCSG 开放引力全球黑客松 · OPC 创新巡回大赛（盐城站）</span>
+  </footer>
+
+  <script src="local-llm.js"></script>
+  <!-- OpenCSG 密钥配置（本地加载，不入版本库；缺失时自动降级为内置离线引擎） -->
+  <script src="opencsg-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

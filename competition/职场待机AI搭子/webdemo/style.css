@@ -1,0 +1,203 @@
+/* 公司：晋江市虹启智信息咨询工作室 / 飞扬研发中心 / 负责人：吴赐虹
+   比赛 demo 网页版样式 —— 深色科技风，与小程序一致 */
+:root{
+  --bg:#0a0e1a;
+  --panel:#182038;
+  --card:#1E2840;
+  --primary:#6366f1;
+  --primary-light:#a5b4fc;
+  --accent:#f59e0b;
+  --teal:#2dd4bf;
+  --danger:#f43f5e;
+  --text:#e8ecf7;
+  --muted:#8b95b8;
+  --divider:#2a3552;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.muted{color:var(--muted);}
+.hidden{display:none !important;}
+
+/* 顶部导航 */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:20px;
+  padding:14px 24px;
+  background:rgba(10,14,26,0.85);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(99,102,241,0.15);
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#818cf8);box-shadow:0 0 10px rgba(99,102,241,0.6);}
+.brand-name{font-weight:bold;font-size:18px;}
+.brand-tag{font-size:13px;color:var(--muted);}
+.nav{display:flex;gap:8px;margin-left:auto;}
+.nav-btn{
+  border:none;background:transparent;color:var(--muted);
+  font-size:15px;padding:8px 14px;border-radius:20px;cursor:pointer;
+  transition:all .2s;
+}
+.nav-btn:hover{color:var(--text);}
+.nav-btn.active{background:var(--primary);color:#fff;}
+.ai-status{font-size:10px;color:var(--muted);width:10px;height:10px;border-radius:50%;background:var(--accent);margin-left:6px;cursor:help;}
+
+/* 主区 */
+.main{max-width:860px;margin:0 auto;padding:32px 20px 80px;}
+.page{animation:fade .35s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* 首页 */
+.hero{text-align:center;padding:20px 0 32px;}
+.ring-wrap{display:flex;justify-content:center;margin-bottom:24px;}
+.ring{display:flex;align-items:center;justify-content:center;animation:breathe 4s ease-in-out infinite;}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.9;}50%{transform:scale(1.06);opacity:1;}}
+.ring-arc{stroke-dasharray:220;stroke-dashoffset:40;animation:spin 12s linear infinite;transform-origin:80px 80px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.ring-core{animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+.hero-title{font-size:40px;font-weight:bold;letter-spacing:2px;margin:8px 0;}
+.hero-title span{color:var(--primary);}
+.hero-sub{color:var(--muted);font-size:17px;margin-bottom:28px;}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{
+  border:none;background:linear-gradient(135deg,#6366f1,#818cf8);
+  color:#fff;font-size:16px;padding:13px 28px;border-radius:30px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(99,102,241,0.35);transition:transform .15s;
+}
+.btn-primary:hover{transform:translateY(-2px);}
+.btn-ghost{
+  border:1px solid rgba(99,102,241,0.4);background:rgba(99,102,241,0.08);
+  color:var(--primary-light);font-size:16px;padding:13px 28px;border-radius:30px;cursor:pointer;
+}
+.btn-ghost:hover{background:rgba(99,102,241,0.18);}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0;}
+.card{background:var(--panel);border-radius:16px;padding:24px;border:1px solid var(--divider);}
+.card-ic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+.ic-ind{background:var(--primary);}
+.ic-teal{background:var(--teal);}
+.ic-amber{background:var(--accent);}
+.card h3{font-size:20px;margin-bottom:8px;}
+.card p{font-size:14px;color:var(--muted);}
+
+.data-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px;}
+.data-item{background:var(--card);border-radius:14px;padding:20px;text-align:center;}
+.data-item .num{font-size:42px;font-weight:bold;color:var(--accent);display:block;}
+.data-item .cap{font-size:13px;color:var(--muted);}
+
+/* AI 搭子 */
+#page-ai{display:flex;flex-direction:column;height:calc(100vh - 140px);}
+.demo-tip{
+  flex-shrink:0;text-align:center;font-size:13px;color:rgba(148,163,184,0.85);
+  background:rgba(99,102,241,0.08);border-bottom:1px solid rgba(99,102,241,0.18);
+  padding:8px 16px;
+}
+.chat-scroll{flex:1;overflow-y:auto;padding:20px;}
+.chat-msgs{display:flex;flex-direction:column;gap:14px;}
+.msg-row{display:flex;}
+.msg-row.user{justify-content:flex-end;}
+.msg-row.ai{justify-content:flex-start;}
+.ai-avatar{
+  flex-shrink:0;width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#6366f1,#818cf8);color:#fff;
+  font-size:13px;line-height:36px;text-align:center;
+  box-shadow:0 4px 12px rgba(99,102,241,0.35);
+}
+.msg-row.ai .ai-avatar{margin-right:10px;align-self:flex-start;}
+.bubble{max-width:70%;padding:12px 16px;border-radius:18px;font-size:15px;white-space:pre-wrap;word-break:break-word;}
+.bubble-user{background:linear-gradient(135deg,#6366f1,#818cf8);color:#fff;border-bottom-right-radius:6px;}
+.bubble-ai{background:rgba(99,102,241,0.12);color:var(--text);border:1px solid rgba(129,140,248,0.25);border-bottom-left-radius:6px;}
+.bubble-ai.typing{color:var(--muted);font-style:italic;}
+.hotline-chip{display:inline-block;margin-top:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:var(--accent);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:bold;}
+
+.input-bar{
+  flex-shrink:0;display:flex;align-items:center;gap:10px;
+  padding:14px 16px;background:#0f172a;border-top:1px solid rgba(99,102,241,0.15);
+}
+.input-field{
+  flex:1;height:46px;padding:0 18px;background:rgba(99,102,241,0.1);
+  border:1px solid rgba(99,102,241,0.25);border-radius:30px;color:#f3f4f6;font-size:15px;outline:none;
+}
+.input-field:focus{border-color:var(--primary);}
+.send-btn{
+  flex-shrink:0;height:46px;padding:0 24px;background:linear-gradient(135deg,#6366f1,#818cf8);
+  color:#fff;font-size:15px;border:none;border-radius:30px;cursor:pointer;
+}
+.send-btn:disabled{opacity:0.5;cursor:not-allowed;}
+
+/* 心理自评 */
+.assess-head{margin-bottom:20px;}
+.scale-tabs{display:flex;gap:10px;margin-bottom:14px;}
+.scale-tab{
+  border:none;background:var(--panel);color:var(--muted);font-size:14px;
+  padding:10px 18px;border-radius:22px;cursor:pointer;transition:all .2s;
+}
+.scale-tab.active{background:var(--primary);color:#fff;}
+.assess-meta{display:flex;flex-direction:column;gap:4px;}
+#assessTitle{font-size:20px;font-weight:bold;}
+#assessDesc{font-size:14px;}
+.assess-q{background:var(--panel);border-radius:14px;padding:18px;margin-bottom:14px;border:1px solid var(--divider);}
+.assess-q .q-text{font-size:15px;margin-bottom:14px;}
+.assess-q .q-idx{color:var(--primary-light);font-weight:bold;margin-right:8px;}
+.opt-row{display:flex;gap:8px;flex-wrap:wrap;}
+.opt-row label{
+  flex:1;min-width:90px;text-align:center;font-size:13px;
+  padding:9px 8px;background:var(--card);border:1px solid var(--divider);
+  border-radius:10px;cursor:pointer;color:var(--muted);transition:all .15s;
+}
+.opt-row input{display:none;}
+.opt-row input:checked + span{color:#fff;}
+.opt-row label.sel{border-color:var(--primary);color:#fff;background:rgba(99,102,241,0.25);}
+.assess-actions{margin:20px 0;}
+.assess-actions .btn-primary{width:100%;}
+.assess-result{background:var(--card);border-radius:16px;padding:24px;margin-bottom:16px;border:1px solid var(--divider);}
+.assess-result .score{font-size:40px;font-weight:bold;color:var(--primary-light);}
+.assess-result .level{display:inline-block;margin-left:12px;font-size:18px;font-weight:bold;padding:4px 14px;border-radius:14px;background:rgba(45,212,191,0.15);color:var(--teal);}
+.assess-result .advice{margin-top:14px;font-size:15px;color:var(--text);}
+.assess-result.crisis .level{background:rgba(245,158,11,0.18);color:var(--accent);}
+
+/* 危机干预 */
+.crisis-hero{text-align:center;padding:24px 0;margin-bottom:20px;}
+.crisis-hero-ic{font-size:44px;margin-bottom:12px;}
+.crisis-hero-text{font-size:22px;font-weight:bold;}
+.crisis-hero-sub{font-size:15px;color:var(--muted);margin-top:8px;}
+.crisis-card{background:var(--panel);border-radius:16px;padding:20px;margin-bottom:16px;border:1px solid var(--divider);}
+.crisis-card-head{display:flex;flex-direction:column;margin-bottom:14px;}
+.crisis-card-head .title{font-size:17px;font-weight:bold;}
+.crisis-card-head .muted{font-size:13px;}
+.hotline-item{
+  display:flex;align-items:center;gap:14px;background:var(--card);
+  border-radius:12px;padding:14px 18px;margin-bottom:10px;cursor:pointer;transition:all .15s;
+}
+.hotline-item:hover{border:1px solid var(--accent);}
+.hotline-info{flex:1;display:flex;flex-direction:column;}
+.hotline-name{font-size:14px;color:var(--text);}
+.hotline-number{font-size:20px;font-weight:bold;color:var(--accent);}
+.hotline-action{font-size:13px;color:var(--accent);border:1px solid var(--accent);padding:6px 14px;border-radius:16px;}
+.action-list{list-style:none;}
+.action-list li{font-size:14px;padding:8px 0;color:var(--text);}
+.action-list li::before{content:"· ";color:var(--accent);font-weight:bold;}
+
+.disclaimer{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.7;}
+.crisis-disclaimer{border-top:1px solid var(--divider);padding-top:16px;}
+
+/* 页脚 */
+.footer{max-width:860px;margin:0 auto;padding:20px;text-align:center;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--divider);}
+.footer span:first-child{font-size:14px;color:var(--muted);}
+.footer-sub{font-size:12px;color:var(--muted);opacity:.7;}
+
+/* 响应式 */
+@media (max-width:640px){
+  .cards,.data-strip{grid-template-columns:1fr;}
+  .brand-tag{display:none;}
+  .hero-title{font-size:30px;}
+  .nav{gap:4px;}
+  .nav-btn{padding:7px 10px;font-size:13px;}
+}
