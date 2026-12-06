@@ -65,33 +65,30 @@
     aiDemoTip.textContent = tip;
   }
 
-  // 调 OpenCSG AI Gateway（OpenAI 兼容）
+  // 调 OpenCSG：走同源 /api/ai 服务端代理（OpenCSG 网关不允许浏览器跨域直连）。
+  // 代理由 server.js 提供，Key 在服务端；本地静态打开时若无代理，则自动降级离线引擎。
   function callOpenCSG(history) {
-    var cfg = window.OPENCSG;
-    if (!cfg || !cfg.key) {
-      return Promise.reject(new Error('no-key'));
-    }
-    var body = {
-      model: cfg.model,
-      messages: [
-        {
-          role: 'system',
-          content: '你是「职场待机AI搭子」，一位面向25-40岁都市白领的温和、共情的职场心理陪伴助手。你只做情绪陪伴与可行动的小建议，不做医学诊断；一旦用户表达自伤或轻生念头，你必须优先给出心理援助热线 400-161-9995 / 010-82951332 并建议联系信任的人。语气短句、温和、不堆砌，控制在3-5句。'
-        }
-      ].concat(history.map(function (m) { return { role: m.role === 'ai' ? 'assistant' : m.role, content: m.content }; }))
-    };
-    return fetch(cfg.baseUrl + '/chat/completions', {
+    var msgs = [
+      { role: 'system', content: '你是「职场待机AI搭子」，一位面向25-40岁都市白领的温和、共情的职场心理陪伴助手。你只做情绪陪伴与可行动的小建议，不做医学诊断；一旦用户表达自伤或轻生念头，你必须优先给出心理援助热线 400-161-9995 / 010-82951332 并建议联系信任的人。语气短句、温和、不堆砌，控制在3-5句。' }
+    ].concat(history.map(function (m) { return { role: m.role === 'ai' ? 'assistant' : m.role, content: m.content }; }));
+
+    return fetch('/api/ai', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
-      body: JSON.stringify(body)
-    }).then(function (r) {
-      if (!r.ok) { throw new Error('http ' + r.status); }
-      return r.json();
-    }).then(function (j) {
-      var c = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
-      if (!c) { throw new Error('empty'); }
-      return c.trim();
-    });
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'James/GLM-5.3-Flash-IQ2_XXS', messages: msgs })
+    })
+      .then(function (r) {
+        return r.json().then(function (j) {
+          if (!r.ok) { var e = new Error('http ' + r.status); e.status = r.status; e.noKey = j && j.error === 'no-key'; throw e; }
+          if (!j || j.ok === false || !j.content) { var e2 = new Error('empty'); e2.noKey = j && j.error === 'no-key'; throw e2; }
+          return j.content;
+        });
+      });
+  }
+
+  // 本地静态环境（file:// 或未启动 server.js）时 /api/ai 不可用 → 走离线引擎
+  function isLocalStatic() {
+    return location.protocol === 'file:' || !location.origin || location.origin === 'null';
   }
 
   var typingEl = null;
@@ -133,11 +130,11 @@
   });
 
   // 初始化状态
-  var hasKey = window.OPENCSG && window.OPENCSG.key;
-  if (hasKey) {
-    setStatus('opencsg', '已连接 OpenCSG 平台模型 · 实时生成中');
-  } else {
+  // 托管环境有 /api/ai 代理（server.js）→ 可连 OpenCSG；本地静态 → 直接标离线
+  if (isLocalStatic()) {
     setStatus('local', '当前为内置演示模式 · 回复由本地引擎生成，非真人咨询');
+  } else {
+    setStatus('opencsg', '已连接 OpenCSG 平台模型（服务端代理）· 实时生成中');
   }
 
   /* ---------- 3. 心理自评 ---------- */

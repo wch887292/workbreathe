@@ -136,8 +136,7 @@
   </footer>
 
   <script src="local-llm.js"></script>
-  <!-- OpenCSG 密钥配置（本地加载，不入版本库；缺失时自动降级为内置离线引擎） -->
-  <script src="opencsg-config.js"></script>
+  <!-- OpenCSG 调用走同源 /api/ai 服务端代理（见 server.js），Key 不写进页面/版本库 -->
   <script src="app.js"></script>
 </body>
 </html>
